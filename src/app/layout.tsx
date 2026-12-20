@@ -15,13 +15,16 @@ export const metadata: Metadata = {
   title: "Civic MGL — Цахим үйлчилгээний нэгдсэн систем",
   description:
     "Civic MGL: иргэдэд зориулсан цахим үйлчилгээний загвар аппликейшн (демо).",
+  appleWebApp: { capable: true, title: "Civic MGL", statusBarStyle: "default" },
+  // Next 16 only emits the unprefixed mobile-web-app-capable; older iOS reads the apple- one.
+  other: { "apple-mobile-web-app-capable": "yes" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0066FF",
+  themeColor: "#F3F7FC",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
