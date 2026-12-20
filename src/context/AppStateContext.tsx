@@ -53,7 +53,7 @@ export interface ThemeConfig {
   bgColor: string;
   cardRadius: 12 | 16 | 24;
   darkMode: boolean;
-  /** Uploaded header logo image (data URL). Empty → built-in Civic MGL logo. */
+  /** Uploaded header and splash logo image (data URL). Empty → built-in Civic MGL logo. */
   brandLogoUrl: string;
 }
 

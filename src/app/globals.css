@@ -142,6 +142,36 @@ body {
   animation: fade-in 0.18s ease-out;
 }
 
+/* Tab content entrance. No fill mode, so no transform is left to break fixed or sticky children. */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.animate-page {
+  animation: page-in 0.2s ease-out;
+}
+
+/* Startup splash: hold 1.2s, then fade out. visibility keeps it from catching taps once faded. */
+.splash-backdrop {
+  background: #224193;
+}
+[data-splash-shown] .splash-backdrop {
+  background: #f3f7fc;
+}
+@keyframes splash-out {
+  to { opacity: 0; visibility: hidden; }
+}
+.animate-splash {
+  animation: splash-out 0.3s ease-out 1.2s forwards;
+}
+@keyframes splash-logo {
+  0% { opacity: 0; transform: scale(0.92); }
+  35% { opacity: 1; transform: scale(1); }
+  70% { transform: scale(1.04); }
+}
+.animate-splash-logo {
+  animation: splash-logo 1.2s ease-in-out;
+}
+
 @keyframes drawer-in {
   from { transform: translateX(100%); }
   to { transform: translateX(0); }
@@ -169,6 +199,8 @@ body {
   .animate-pop,
   .animate-fade-out,
   .animate-fade,
+  .animate-page,
+  .animate-splash-logo,
   .animate-drawer {
     animation: none;
   }

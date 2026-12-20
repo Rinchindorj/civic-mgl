@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import "./globals.css";
 import { AppStateProvider } from "@/context/AppStateContext";
 import AppShell from "@/components/AppShell";
-import Splash from "@/components/Splash";
+import Splash, { SPLASH_KEY } from "@/components/Splash";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -29,10 +29,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="mn" className={`${manrope.variable} antialiased`}>
+    <html lang="mn" className={`${manrope.variable} antialiased`} suppressHydrationWarning>
       <body className="min-h-screen">
+        {/* Reloads within a session skip the splash, so swap its blue for the app background before first paint. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("${SPLASH_KEY}"))document.documentElement.dataset.splashShown=""}catch{}`,
+          }}
+        />
         {/* App state lives in localStorage, so the shell renders in the browser.
-            The splash is the prerendered HTML until it does. */}
+            The splash backdrop is the prerendered HTML until it does. */}
         <Suspense fallback={<Splash />}>
           <AppStateProvider>
             <AppShell>{children}</AppShell>
