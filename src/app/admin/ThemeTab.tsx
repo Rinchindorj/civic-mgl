@@ -8,14 +8,14 @@ import { Logo } from "@/components/Logo";
 import { cn, fileToLogo } from "@/lib/utils";
 import { AdminCard } from "./fields";
 
-/** Header and splash logo uploader: an image only, no brand text. */
+/** Header logo uploader: an image only, no brand text. */
 function BrandCard() {
   const { state, setTheme, toast } = useAppState();
   const t = state.themeConfig;
   const fileRef = useRef<HTMLInputElement>(null);
 
   return (
-    <AdminCard title="Лого" desc="Нүүр, Үйлчилгээ, Нэмэлт хуудасны дээд хэсэг болон нээлтийн дэлгэцэд зөвхөн энэ зураг харагдана">
+    <AdminCard title="Лого" desc="Нүүр, Үйлчилгээ, Нэмэлт хуудасны дээд хэсэгт зөвхөн энэ зураг харагдана">
       <div className="flex h-[72px] items-center rounded-xl bg-app px-4 ring-1 ring-line">
         <Logo logoUrl={t.brandLogoUrl} />
       </div>

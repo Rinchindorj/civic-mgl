@@ -5,7 +5,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRightToLine, ChevronRight, Moon, Phone, Sun, Settings2, CheckCircle2, AlertCircle, Info } from "lucide-react";
 import { themeVars, useAppState } from "@/context/AppStateContext";
-import StartupSplash from "./StartupSplash";
 import { ConfirmDialog } from "./ui";
 import { AI_ICON, PROFILE_ICONS } from "@/lib/icons";
 import { cn } from "@/lib/utils";
@@ -46,7 +45,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
         </>
       )}
       <Toasts />
-      <StartupSplash />
     </div>
   );
 }
